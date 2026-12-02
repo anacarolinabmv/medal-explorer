@@ -1,0 +1,20 @@
+#error {
+	height: 100%;
+	width: 100%;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+p {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	color: #bbb;
+}
+
+img {
+	height: 1.6em;
+	width: 1.6em;
+}
