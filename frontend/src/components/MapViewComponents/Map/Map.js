@@ -1,6 +1,6 @@
 import * as d3 from "d3";
-import { globalStore } from "../../store";
-import { mapStore } from "../../views/map/mapStore";
+import { globalStore } from "../../../store";
+import { mapStore } from "../../../views/map/mapStore";
 import "./map.css";
 
 function colorScale() {

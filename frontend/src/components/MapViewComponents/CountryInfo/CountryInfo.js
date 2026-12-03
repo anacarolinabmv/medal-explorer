@@ -1,5 +1,5 @@
-import { globalStore } from "../../store";
-import { mapStore } from "../../views/map/mapStore";
+import { globalStore } from "../../../store";
+import { mapStore } from "../../../views/map/mapStore";
 import "./countryInfo.css";
 
 export function CountryInfo() {

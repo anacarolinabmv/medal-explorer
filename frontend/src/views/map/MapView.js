@@ -1,19 +1,20 @@
 import "../../../public/views/map/mapView.css";
-import { globalStore } from "../../store";
-import { Dropdown } from "../../components/Dropdown/Dropdown";
-import { renderMap } from "../../components/Map/Map";
-import { Legend } from "../../components/Legend/Legend";
-import { CountryList } from "../../components/CountriesList/CountriesList";
-import { CountryInfo } from "../../components/CountryInfo/CountryInfo";
-import { filterDB } from "../../api";
 
+import { filterDB } from "../../api";
+import { globalStore } from "../../store";
 import { mapStore } from "./mapStore";
 
 import { mountComponent } from "../../utils";
 
+import { Dropdown } from "../../components/MapViewComponents/Dropdown/Dropdown";
+import { Legend } from "../../components/MapViewComponents/Legend/Legend";
+import { CountryList } from "../../components/MapViewComponents/CountriesList/CountriesList";
+import { CountryInfo } from "../../components/MapViewComponents/CountryInfo/CountryInfo";
+import { renderMap } from "../../components/MapViewComponents/Map/Map";
+
 export async function MapView() {
 	mapStore.setState({
-		groupedData: await filterDB({}),
+		groupedData: await filterDB(mapStore.get("filters")),
 	});
 
 	const mapView = globalStore.get("views")?.map;

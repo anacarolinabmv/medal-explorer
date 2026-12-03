@@ -1,5 +1,4 @@
 import * as d3 from "d3";
-import "./style.css";
 import { globalStore } from "./store.js";
 import { App } from "./App.js";
 import { Loader } from "./components/Loader/Loader.js";

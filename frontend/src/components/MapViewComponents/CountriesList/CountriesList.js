@@ -1,7 +1,7 @@
 import "./countriesList.css";
-import { globalStore } from "../../store";
-import { mapStore } from "../../views/map/mapStore";
-import { NoData } from "../NoData/NoData";
+import { globalStore } from "../../../store";
+import { mapStore } from "../../../views/map/mapStore";
+import { NoData } from "../../NoData/NoData";
 
 export function CountryList() {
 	const template = document.createElement("template");

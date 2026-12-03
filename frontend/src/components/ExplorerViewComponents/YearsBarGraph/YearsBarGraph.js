@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-// import "./ageBarGraph.css";
+// import "./yearsGraph.css";
 import { NoData } from "../../NoData/NoData";
 import { explorerStore } from "../../../views/explorer/explorerStore";
 

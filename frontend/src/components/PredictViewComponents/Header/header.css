@@ -1,0 +1,24 @@
+.header {
+	display: flex;
+	align-items: center;
+}
+
+.header h1 {
+	padding-left: 0.5em;
+}
+
+.header img {
+	height: 3em;
+	width: 4em;
+	border-radius: 6px;
+	overflow: hidden;
+	object-fit: cover;
+	flex-shrink: 0;
+	box-shadow: var(--box-shadow-sm);
+}
+/* 
+font-family: "Courier New", Courier, monospace;
+color: var(--dark-green);
+font-weight: bold;
+font-size: 18px;
+line-height: 1; */

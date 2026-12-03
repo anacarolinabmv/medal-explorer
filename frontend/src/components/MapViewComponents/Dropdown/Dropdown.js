@@ -1,6 +1,6 @@
 import "./dropdown.css";
-import { globalStore } from "../../store";
-import { mapStore } from "../../views/map/mapStore";
+import { globalStore } from "../../../store";
+import { mapStore } from "../../../views/map/mapStore";
 
 export function Dropdown() {
 	const olympicData = globalStore.get("olympicData");

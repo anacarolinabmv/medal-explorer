@@ -56,6 +56,18 @@ export function AgeBarGraph() {
 			.attr("x", (d) => x(d[0]) + (x.bandwidth() - barWidth) / 2)
 			.attr("width", barWidth);
 
+		bars
+			.selectAll(".bar-label")
+			.data(Object.entries(buckets))
+			.join("text")
+			.attr("class", "bar-label")
+			.attr("y", (d) => y(d[1]) - 5)
+			.attr("x", (d) => x(d[0]) + x.bandwidth() / 2)
+			.style("font-size", 12)
+			.style("font-weight", "bold")
+			.attr("text-anchor", "middle")
+			.text((d) => d[1]);
+
 		xAxis.attr("transform", `translate(0, ${HEIGHT + 5})`).call(d3.axisBottom(x).tickSize(0));
 		yAxis.attr("transform", `translate(0, 0)`).call(d3.axisLeft(y).tickSize(-width).tickSizeOuter(0));
 

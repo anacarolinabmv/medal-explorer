@@ -12,6 +12,7 @@
 		overflow: hidden;
 		object-fit: cover;
 		flex-shrink: 0;
+		box-shadow: var(--box-shadow-sm);
 	}
 }
 
