@@ -34,7 +34,7 @@ h2 {
 }
 
 h3 {
-	font-size: 1.6em;
+	font-size: 1.26em;
 	font-family: "Courier New", Courier, monospace;
 	color: var(--dark-green);
 	font-weight: 700;
@@ -48,7 +48,7 @@ h4 {
 	line-height: 1;
 }
 
-p.p-sm {
+p {
 	color: var(--grey);
 }
 
@@ -80,7 +80,7 @@ body {
 	max-width: 1300px;
 
 	height: 100%;
-	max-height: 800px;
+	max-height: 770px;
 
 	display: flex;
 	flex-direction: column;

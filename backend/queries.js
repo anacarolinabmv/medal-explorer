@@ -12,7 +12,6 @@ export function filterDB(filters) {
 				sex,
 				medal
 			FROM olympic_data
-			WHERE medal IS NOT NULL
 		)
 			
 		SELECT 

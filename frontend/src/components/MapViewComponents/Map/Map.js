@@ -37,6 +37,7 @@ export async function renderMap() {
 		.attr("fill", (d) => {
 			const countryName = d.properties.name;
 			const countryData = mapStore.get("groupedData");
+			console.log(countryData);
 
 			if (!countryData.map((c) => c.team_country).includes(countryName)) {
 				return "#ddd";

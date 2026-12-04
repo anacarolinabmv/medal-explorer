@@ -12,7 +12,12 @@ import { CountryList } from "../../components/MapViewComponents/CountriesList/Co
 import { CountryInfo } from "../../components/MapViewComponents/CountryInfo/CountryInfo";
 import { renderMap } from "../../components/MapViewComponents/Map/Map";
 
+let mapChangeController = null;
+
 export async function MapView() {
+	mapChangeController?.abort();
+	mapChangeController = new AbortController();
+
 	mapStore.setState({
 		groupedData: await filterDB(mapStore.get("filters")),
 	});
@@ -47,17 +52,21 @@ export async function MapView() {
 		mountComponent(countryInfoContainer, CountryInfo);
 	});
 
-	mapView.addEventListener("change", async () => {
-		const selectElements = dropdownContainer.querySelectorAll("select");
-		const filters = Object.fromEntries([...selectElements].map((element) => [element.dataset.filter, element.value]));
+	mapView.addEventListener(
+		"change",
+		async () => {
+			const selectElements = dropdownContainer.querySelectorAll("select");
+			const filters = Object.fromEntries([...selectElements].map((element) => [element.dataset.filter, element.value]));
 
-		mapStore.setState({ filters: filters });
-		mapStore.setState({ groupedData: await filterDB(filters) });
+			mapStore.setState({ filters: filters });
+			mapStore.setState({ groupedData: await filterDB(filters) });
 
-		mountComponent(mapContainer, renderMap);
-		mountComponent(countryInfoContainer, CountryInfo);
-		mountComponent(countryListContainer, CountryList);
-	});
+			mountComponent(mapContainer, renderMap);
+			mountComponent(countryInfoContainer, CountryInfo);
+			mountComponent(countryListContainer, CountryList);
+		},
+		{ signal: mapChangeController.signal },
+	);
 
 	return mapView;
 }
