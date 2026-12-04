@@ -1,7 +1,8 @@
 .medal-info-container div {
 	display: grid;
-	grid-template-columns: 5fr 1fr 1fr 1fr;
+	grid-template-columns: 5fr repeat(3, 1fr);
 	align-items: center;
+	height: 4em;
 
 	img {
 		justify-self: center;
@@ -13,14 +14,14 @@
 	height: 100%;
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
+	/* justify-content: space-between; */
 }
 
 .medal-info-container li {
 	display: grid;
 	align-items: center;
 	grid-template-columns: 1fr 4fr 1fr 1fr 1fr;
-	height: 2.23em;
+	height: 2.5em;
 	color: var(--dark-grey);
 	border-bottom: 1px solid #eee;
 
@@ -43,4 +44,8 @@
 .medal-info-container li p {
 	font-size: 14px;
 	text-align: right;
+}
+
+.medal-info-container {
+	padding-bottom: 0;
 }
