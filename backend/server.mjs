@@ -1,8 +1,12 @@
 import express from "express";
+import path from "path";
+import { fileURLToPath } from "url";
 import * as queries from "./queries.js";
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 app.use(express.json());
 
@@ -15,8 +19,6 @@ app.post("/api/medals/filter", (req, res) => {
 });
 
 app.post("/api/medals/sport", (req, res) => {
-	console.log("hello");
-	console.log(queries.aggregateBySport(req.body));
 	try {
 		res.json(queries.aggregateBySport(req.body));
 	} catch (error) {
@@ -56,6 +58,12 @@ app.post("/api/medals/countryyear", (req, res) => {
 	}
 });
 
+app.use(express.static(path.join(__dirname, "../frontend/dist")));
+
+app.get("/{*splat}", (req, res) => {
+	res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
+});
+
 app.listen(port, () => {
-	console.log(`Listening at http://localhost:5173`);
+	console.log(`Server listening on port localhost:${port}/`);
 });

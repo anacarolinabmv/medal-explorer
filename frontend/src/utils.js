@@ -1,5 +1,5 @@
 export async function loadView(view) {
-	const response = await fetch(`/views/${view}/${view}View.html`);
+	const response = await fetch(`/static-views/${view}/${view}View.html`);
 
 	const template = document.createElement("template");
 	template.innerHTML = await response.text();

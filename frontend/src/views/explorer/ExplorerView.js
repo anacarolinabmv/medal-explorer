@@ -1,4 +1,4 @@
-import "../../../public/views/explorer/explorerView.css";
+import "./explorerView.css";
 import { globalStore } from "../../store";
 import { explorerStore } from "./explorerStore";
 

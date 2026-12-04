@@ -43,7 +43,6 @@ export function filterDB(filters) {
 }
 
 export function aggregateBySport(filters) {
-	console.log(filters);
 	let query = `
 		WITH cte AS(
 			SELECT DISTINCT
@@ -200,8 +199,6 @@ export function aggregateByYear(filters) {
 		GROUP BY 
 			year
 	`;
-
-	console.log(query);
 
 	return db.prepare(query).all();
 }

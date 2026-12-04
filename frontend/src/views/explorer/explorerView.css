@@ -1,21 +1,18 @@
-@import url("../../../src/style.css");
-
 #explorer-view {
 	width: 100%;
 	height: 100%;
 	display: flex;
 	flex-direction: column;
-	/* justify-content: space-between; */
-	gap: 1em;
+	justify-content: space-between;
+	/* gap: 1em; */
 }
 
 #header-container {
 	width: 100%;
-	height: 6em;
+	height: 4.6em;
 
 	display: flex;
 	align-items: center;
-	/* justify-content: space-between; */
 }
 
 #header-container img {
@@ -68,16 +65,10 @@
 	margin: auto;
 	margin-right: 0;
 }
-/* 
-#medals-container {
-	width: 100%;
-	display: flex;
-	justify-content: space-between;
-} */
 
 #sports-graph {
 	width: 100%;
-	height: 15em;
+	height: 16em;
 
 	display: flex;
 	flex-direction: column;
@@ -86,6 +77,9 @@
 	border-radius: 8px;
 	box-shadow: var(--box-shadow-xs);
 	padding: 1em;
+	padding-bottom: 0.2em;
+
+	position: relative;
 
 	div {
 		height: 100%;
@@ -94,16 +88,9 @@
 	}
 }
 
-.title {
-	font-family: "Courier New", Courier, monospace;
-	color: #00474b;
-	font-weight: bold;
-	font-size: 18px;
-}
-
 #graphs {
 	width: 100%;
-	height: 100%;
+	height: 19.5em;
 	display: flex;
 	justify-content: space-evenly;
 	gap: 1em;
@@ -129,5 +116,22 @@
 			height: 100%;
 			width: 100%;
 		}
+	}
+}
+
+.info {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.2em;
+	font-size: 13px;
+	color: #aaa;
+	bottom: 1em;
+	right: 2em;
+
+	img {
+		height: 16px;
+		width: 16px;
 	}
 }

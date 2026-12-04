@@ -1,4 +1,4 @@
-import "../../../public/views/map/mapView.css";
+import "./mapView.css";
 
 import { filterDB } from "../../api";
 import { globalStore } from "../../store";

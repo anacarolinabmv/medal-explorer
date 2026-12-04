@@ -1,0 +1,223 @@
+#predict-view {
+	height: 100%;
+	width: 100%;
+
+	display: grid;
+	grid-template-columns: 3fr 6fr;
+	grid-template-rows: 5em 10em 14em auto;
+	column-gap: 1em;
+	row-gap: 1em;
+
+	border-radius: 8px;
+}
+
+.scenario-inputs,
+.prediction-banner,
+.prediction-distribution,
+.changes {
+	padding: 1em;
+	border-radius: 8px;
+	box-shadow: var(--box-shadow-sm);
+}
+
+#predict-view .header {
+	grid-column: 1/-1;
+}
+
+#predict-view .scenario-inputs {
+	grid-row: 2/-1;
+
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+	justify-content: space-between;
+}
+
+#predict-view .prediction-banner {
+	grid-row: 2;
+	grid-column: 2;
+}
+
+#predict-view .prediction-distribution {
+	grid-row: 3;
+	grid-column: 2;
+}
+
+#predict-view .changes {
+	grid-row: 4;
+	grid-column: 2;
+
+	border-radius: 8px;
+}
+
+.country-factors {
+	height: 40%;
+	display: grid;
+	grid-template-rows: repeat(4, 2em);
+	grid-template-columns: max-content auto;
+	align-items: center;
+	column-gap: 2em;
+	row-gap: 1.2em;
+}
+
+input[type="number"] {
+	width: 150px;
+	padding: 2px 4px;
+	box-shadow: var(--box-shadow-xs);
+	border: 1px solid rgb(204, 204, 204, 0.5);
+	border-radius: 4px;
+}
+
+input[type="radio"] {
+	appearance: none;
+	border-radius: 50%;
+	width: 17px;
+	height: 17px;
+
+	border: 2px solid #ddd;
+	transition: 0.2s all linear;
+	margin-right: 5px;
+	cursor: pointer;
+
+	&:checked {
+		border: 5px solid var(--dark-green);
+	}
+}
+
+#input-gdp {
+	padding-left: 1em;
+}
+
+.athlete-factors {
+	height: 100%;
+	display: grid;
+	grid-template-rows: 2em repeat(4, auto);
+	grid-template-columns: max-content auto;
+	align-items: center;
+	column-gap: 2em;
+}
+
+input[type="range"] {
+	appearance: none;
+	height: 7px;
+	width: 100%;
+	background-color: #ddd;
+	border-radius: 20px;
+
+	accent-color: var(--dark-green);
+	cursor: pointer;
+
+	position: relative;
+
+	&::before,
+	&::after {
+		position: absolute;
+		font-size: 11px;
+		color: #aaa;
+		top: 10px;
+	}
+
+	&::before {
+		left: 3px;
+	}
+
+	&::after {
+		right: 3px;
+	}
+
+	&#range-delegation-size {
+		&::before {
+			content: "1";
+		}
+		&::after {
+			content: "600";
+		}
+	}
+
+	&#range-returning-athletes {
+		&::before {
+			content: "0";
+		}
+		&::after {
+			content: "100";
+		}
+	}
+
+	&#range-gender-distribution {
+		&::before {
+			content: "100% male";
+		}
+		&::after {
+			content: "100% female";
+		}
+	}
+
+	&#range-avg-age {
+		&::before {
+			content: "14";
+		}
+		&::after {
+			content: "60";
+		}
+	}
+}
+
+.athlete-factors,
+.country-factors {
+	h4 {
+		grid-row: 1;
+		grid-column: 1/-1;
+	}
+
+	p {
+		font-size: 13px;
+		color: #aaa;
+		padding-top: 1.2;
+	}
+}
+
+div:has(> span.tooltip) {
+	position: relative;
+
+	span.tooltip {
+		position: absolute;
+		top: -34px;
+		transform: translateX(-50%);
+		padding: 3px 10px;
+		border-radius: 4px;
+		background-color: #eee;
+		font-size: 12px;
+		color: #333;
+		pointer-events: none;
+		white-space: nowrap;
+		left: 50%;
+		transition: 2s opacity linear;
+		display: none;
+	}
+}
+
+button.predict {
+	width: 100%;
+	background-color: var(--dark-green);
+	padding: 0.6em 1.6em;
+	border-radius: 6px;
+
+	color: var(--white);
+	font-size: 1.2em;
+	cursor: pointer;
+	transition: transform ease-in-out 100ms;
+
+	margin: auto;
+	margin-bottom: 0;
+	box-shadow: var(--box-shadow-sm);
+
+	&:active {
+		transform: scale(0.97);
+		box-shadow: var(--box-shadow-xs);
+	}
+}
+
+hr {
+	color: #ddd;
+}

@@ -1,4 +1,4 @@
-import "../../../public/views/predict/predictView.css";
+import "./predictView.css";
 import { globalStore } from "../../store";
 import { mountComponent } from "../../utils";
 import { Header } from "../../components/PredictViewComponents/Header/Header";
