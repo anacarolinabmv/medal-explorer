@@ -9,7 +9,7 @@ function LabelBox(text) {
 }
 
 export function Legend() {
-	const labels = ["No data", "0", "1-5", "6-20", "21-50", "51-100", "100+"];
+	const labels = ["0 | No data", "1-5", "6-20", "21-50", "51-100", "100+"];
 
 	const template = document.createElement("template");
 

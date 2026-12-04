@@ -24,35 +24,31 @@
 			background-color: #eee;
 		}
 	}
+
 	&:nth-child(2) {
-		.color {
-			background-color: #d8e6e6;
-		}
-	}
-	&:nth-child(3) {
 		.color {
 			background-color: #d8f3dc;
 		}
 	}
-	&:nth-child(4) {
+	&:nth-child(3) {
 		.color {
 			background-color: #57cba7;
 		}
 	}
 
-	&:nth-child(5) {
+	&:nth-child(4) {
 		.color {
 			background-color: #379b86;
 		}
 	}
 
-	&:nth-child(6) {
+	&:nth-child(5) {
 		.color {
 			background-color: #1c7169;
 		}
 	}
 
-	&:nth-child(7) {
+	&:nth-child(6) {
 		.color {
 			background-color: #00474b;
 		}
