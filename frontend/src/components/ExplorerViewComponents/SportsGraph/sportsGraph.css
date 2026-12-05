@@ -1,8 +1,8 @@
 #sports-graph {
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
-	gap: 0.4em;
+	justify-content: space-between;
+	/* gap: 0.4em; */
 
 	border-radius: 8px;
 	box-shadow: var(--box-shadow-xs);
@@ -15,6 +15,10 @@
 	height: 100%;
 	width: 100%;
 	background-color: inherit;
+}
+
+#sports-graph .svg-container {
+	height: 100%;
 }
 
 text {
@@ -38,4 +42,8 @@ text {
 		height: 16px;
 		width: 16px;
 	}
+}
+
+svg {
+	overflow: visible;
 }

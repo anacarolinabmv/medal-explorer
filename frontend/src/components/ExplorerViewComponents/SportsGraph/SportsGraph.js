@@ -1,4 +1,4 @@
-import "./sportsBarGraph.css";
+import "./sportsGraph.css";
 import * as d3 from "d3";
 
 import { NoData } from "../../NoData/NoData";
@@ -36,13 +36,13 @@ function wrapAxisLabel(labels) {
 		const words = text.text().split(" ");
 		text.text(null);
 
-		text.append("tspan").attr("x", 0).attr("dy", "-0.2em").text(words.slice(0, 2).join(" "));
+		text.append("tspan").attr("x", 0).attr("dy", "-0.5em").text(words.slice(0, 2).join(" "));
 
-		text.append("tspan").attr("x", 0).attr("dy", "1.2em").text(words.slice(2, words.length).join(" "));
+		text.append("tspan").attr("x", 0).attr("dy", "1em").text(words.slice(2, words.length).join(" "));
 	});
 }
 
-export function SportsBarGraph() {
+export function SportsGraph() {
 	const data = explorerStore.get("medalsBySport");
 	if (data.length === 0) return NoData();
 
@@ -57,14 +57,16 @@ export function SportsBarGraph() {
 	const marginLeft = Math.min(maxLabelWidth + 10, LABEL_MAX_WIDTH);
 
 	// Y scale
+
+	const barHeight = 30;
+	const bandwidth = barHeight + 12.5;
+	// const graphHeight = barHeight*
+	const gap = 10;
+
 	const y = d3
 		.scaleBand()
-		.range([0, HEIGHT])
 		.domain(sportsData.map((d) => d.sport))
-		.padding(0.2)
-		.paddingOuter(0);
-
-	const barHeight = Math.min(y.bandwidth(), MAX_BAR_HEIGHT);
+		.range([0, sportsData.length * (barHeight + gap)]);
 
 	const stacked = d3.stack().keys(["gold_count", "silver_count", "bronze_count"])(sportsData);
 
@@ -88,7 +90,7 @@ export function SportsBarGraph() {
 			(seg) => seg.data.sport,
 		)
 		.join("rect")
-		.attr("y", (seg) => y(seg.data.sport) + (y.bandwidth() - barHeight) / 2)
+		.attr("y", (seg) => y(seg.data.sport))
 		.attr("height", barHeight);
 
 	// Add the medal counts on each bar
@@ -99,7 +101,7 @@ export function SportsBarGraph() {
 			(seg) => seg.data.sport,
 		)
 		.join("text")
-		.attr("dy", "0.35em")
+		.attr("dy", "20px")
 		.attr("text-anchor", "middle")
 		.attr("fill", "#333")
 		.attr("font-size", "12px")
@@ -118,6 +120,7 @@ export function SportsBarGraph() {
 	yAxis.select(".domain").remove();
 
 	wrapAxisLabel(yAxis.selectAll(".tick text"));
+	// yAxis.selectAll(".tick text").attr("dy", 0);
 
 	function resize() {
 		const padding = 40;
@@ -137,17 +140,18 @@ export function SportsBarGraph() {
 		series
 			.selectAll("text")
 			.attr("x", (seg) => x((seg[0] + seg[1]) / 2))
-			.attr("y", (seg) => y(seg.data.sport) + y.bandwidth() / 2)
+			.attr("y", (seg, i) => y(seg.data.sport))
 			.text((seg) => seg[1] - seg[0] || "");
 
 		// Update y axis
 		yAxis
-			.attr("transform", `translate(${marginLeft - 5}, 0)`)
+			.attr("transform", `translate(${marginLeft - 3}, 0)`)
 			.attr("font-size", "12px")
 			.attr("font-weight", "bold");
 
 		// Wrap the y label if width > max_width (= 100)
 		wrapAxisLabel(yAxis.selectAll(".tick text"));
+		yAxis.selectAll(".tick text").attr("dy", 0);
 	}
 
 	const resizeObserver = new ResizeObserver(resize);

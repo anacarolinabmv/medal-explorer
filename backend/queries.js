@@ -191,13 +191,14 @@ export function aggregateByYear(filters) {
 
 		SELECT 
 			year, 
+			season, 
 			SUM(CASE WHEN medal = 'Gold' THEN 1 ELSE 0 END) AS gold_count,
 			SUM(CASE WHEN medal = 'Silver' THEN 1 ELSE 0 END) AS silver_count,
 			SUM(CASE WHEN medal = 'Bronze' THEN 1 ELSE 0 END) AS bronze_count
 		FROM 
 			cte
 		GROUP BY 
-			year
+			year, season
 	`;
 
 	return db.prepare(query).all();

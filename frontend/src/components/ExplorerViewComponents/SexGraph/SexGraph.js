@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-import "./sexPieGraph.css";
+import "./sexGraph.css";
 import { NoData } from "../../NoData/NoData";
 import { explorerStore } from "../../../views/explorer/explorerStore";
 
@@ -10,7 +10,7 @@ const LEGEND_DATA = [
 	{ label: "F", color: COLORS.F },
 ];
 
-export function SexPieGraph() {
+export function SexGraph() {
 	const data = explorerStore.get("medalsBySex").map((d) => [d.sex, d.gold_count + d.silver_count + d.bronze_count]);
 
 	if (data.length === 0) return NoData();

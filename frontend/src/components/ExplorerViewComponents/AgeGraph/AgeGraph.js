@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-import "./ageBarGraph.css";
+import "./ageGraph.css";
 import { NoData } from "../../NoData/NoData";
 import { explorerStore } from "../../../views/explorer/explorerStore";
 import { globalStore } from "../../../store";
@@ -29,7 +29,6 @@ export function AgeBarGraph() {
 	}, {});
 
 	const appContainer = document.querySelector("#app-container");
-	const svgContainer = explorerView.querySelector("#age-graph .svg-container");
 
 	const svg = d3.create("svg").attr("id", "svg-age");
 
@@ -52,6 +51,7 @@ export function AgeBarGraph() {
 		const y = d3.scaleLinear().domain([0, maxMedalCount]).range([HEIGHT, 0]);
 
 		const barWidth = Math.min(x.bandwidth(), MAX_BAR_WIDTH);
+
 		bars
 			.selectAll(".bar")
 			.attr("height", (d) => HEIGHT - y(d[1]))
@@ -74,21 +74,9 @@ export function AgeBarGraph() {
 		xAxis.attr("transform", `translate(0, ${HEIGHT + 5})`).call(d3.axisBottom(x).tickSize(0));
 		yAxis.attr("transform", `translate(0, 0)`).call(d3.axisLeft(y).tickSize(-width).tickSizeOuter(0));
 
-		yAxis.selectAll(".tick").attr("opacity", "0.5").attr("color", "#ccc");
-		yAxis.selectAll(".tick line").lower();
+		yAxis.selectAll(".tick").attr("opacity", "0.5").attr("color", "#ccc").lower();
 
-		yAxis
-			.append("text")
-			.attr("class", "axis-label")
-			.attr("transform", "rotate(-90)")
-			.attr("x", -HEIGHT / 2)
-			.attr("y", -48)
-			.attr("text-anchor", "middle")
-			.attr("fill", "currentColor")
-			.attr("font-size", "12px")
-			.attr("font-weight", "bold")
-			.text("Number of medals");
-
+		yAxis.selectAll("text").remove();
 		xAxis.select(".domain").remove();
 		yAxis.select(".domain").remove();
 

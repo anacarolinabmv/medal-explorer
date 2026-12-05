@@ -28,7 +28,7 @@ export function Header() {
 
 	template.innerHTML = `<img src="${countryData?.flag}" alt="${countryData?.flag} flag" />
         <div>
-            <h1>${countryName} medals</h1>
+            <h1>${countryName} ${year || ""} medals</h1>
             <div class="medals">
                 <div>Total medals: <span>${total || "-"}</span></div>
                 <div>

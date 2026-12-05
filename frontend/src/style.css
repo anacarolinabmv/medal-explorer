@@ -143,3 +143,7 @@ body {
 	background-color: var(--white);
 	z-index: 1;
 }
+
+svg {
+	overflow: visible;
+}

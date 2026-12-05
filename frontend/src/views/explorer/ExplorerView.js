@@ -4,10 +4,10 @@ import { explorerStore } from "./explorerStore";
 
 import { getMedalsByAge, getMedalsBySport, getMedalsByYear, getMedalsBySex, getMedalsByCountryByYear } from "../../api";
 
-import { SportsBarGraph } from "../../components/ExplorerViewComponents/SportsBarGraph/SportsBarGraph";
-import { AgeBarGraph } from "../../components/ExplorerViewComponents/AgeBarGraph/AgeBarGraph";
-import { SexPieGraph } from "../../components/ExplorerViewComponents/SexPieGraph/SexPieGraph";
-import { YearsGraph } from "../../components/ExplorerViewComponents/YearsBarGraph/YearsBarGraph";
+import { SportsGraph } from "../../components/ExplorerViewComponents/SportsGraph/SportsGraph";
+import { AgeBarGraph } from "../../components/ExplorerViewComponents/AgeGraph/AgeGraph";
+import { SexGraph } from "../../components/ExplorerViewComponents/SexGraph/SexGraph";
+import { YearsGraph } from "../../components/ExplorerViewComponents/YearsGraph/YearsGraph";
 
 import { Header } from "../../components/ExplorerViewComponents/Header/ExplorerHeader";
 import { mountComponent } from "../../utils";
@@ -82,7 +82,7 @@ export async function ExplorerView() {
 
 	// Render Sports Bar Graph
 	const sportsContainerSVG = explorerView.querySelector("#sports-graph .svg-container");
-	mountComponent(sportsContainerSVG, SportsBarGraph);
+	mountComponent(sportsContainerSVG, SportsGraph);
 
 	//Render Age Bar Graph
 	const ageContainerSVG = explorerView.querySelector("#age-graph .svg-container ");
@@ -90,7 +90,7 @@ export async function ExplorerView() {
 
 	// Render Sex pie Graph
 	const sexContainerSVG = explorerView.querySelector("#sex-graph .svg-container ");
-	mountComponent(sexContainerSVG, SexPieGraph);
+	mountComponent(sexContainerSVG, SexGraph);
 
 	// Render Years pie Graph
 	const yearsContainerSVG = explorerView.querySelector("#years-graph .svg-container ");
@@ -134,11 +134,11 @@ export async function ExplorerView() {
 
 			mountComponent(headerContainer, Header);
 
-			mountComponent(sportsContainerSVG, SportsBarGraph);
+			mountComponent(sportsContainerSVG, SportsGraph);
 
 			mountComponent(ageContainerSVG, AgeBarGraph);
 
-			mountComponent(sexContainerSVG, SexPieGraph);
+			mountComponent(sexContainerSVG, SexGraph);
 		},
 		{ signal: explorerChangeController.signal },
 	);
