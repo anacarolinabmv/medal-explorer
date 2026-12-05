@@ -1,5 +1,6 @@
 import { explorerStore } from "../../../views/explorer/explorerStore";
 import { globalStore } from "../../../store";
+import "./explorer-header.css";
 
 function populateYearsSelectElement() {
 	const olympicData = globalStore.get("olympicData");

@@ -2,6 +2,7 @@ import * as d3 from "d3";
 import "./ageBarGraph.css";
 import { NoData } from "../../NoData/NoData";
 import { explorerStore } from "../../../views/explorer/explorerStore";
+import { globalStore } from "../../../store";
 
 const HEIGHT = 245;
 const MAX_BAR_WIDTH = 45;
@@ -9,6 +10,7 @@ const BAR_COLOR = "#379b86";
 
 export function AgeBarGraph() {
 	const data = explorerStore.get("medalsByAge");
+	const explorerView = globalStore.get("views")?.explorer;
 
 	if (data.length === 0) return NoData();
 
@@ -27,6 +29,7 @@ export function AgeBarGraph() {
 	}, {});
 
 	const appContainer = document.querySelector("#app-container");
+	const svgContainer = explorerView.querySelector("#age-graph .svg-container");
 
 	const svg = d3.create("svg").attr("id", "svg-age");
 

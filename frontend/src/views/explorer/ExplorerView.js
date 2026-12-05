@@ -9,10 +9,10 @@ import { AgeBarGraph } from "../../components/ExplorerViewComponents/AgeBarGraph
 import { SexPieGraph } from "../../components/ExplorerViewComponents/SexPieGraph/SexPieGraph";
 import { YearsGraph } from "../../components/ExplorerViewComponents/YearsBarGraph/YearsBarGraph";
 
-import { Header } from "../../components/ExplorerViewComponents/Header/Header";
+import { Header } from "../../components/ExplorerViewComponents/Header/ExplorerHeader";
 import { mountComponent } from "../../utils";
 
-class Cache {
+class ExplorerCache {
 	constructor(cache) {
 		this.cache = {};
 	}
@@ -40,7 +40,7 @@ export async function ExplorerView() {
 	explorerChangeController?.abort();
 	explorerChangeController = new AbortController();
 
-	const cache = new Cache();
+	const cache = new ExplorerCache();
 
 	const explorerView = globalStore.get("views")?.explorer;
 
@@ -81,19 +81,19 @@ export async function ExplorerView() {
 	mountComponent(headerContainer, Header);
 
 	// Render Sports Bar Graph
-	const sportsContainerSVG = explorerView.querySelector("#sports-graph #svg-container");
+	const sportsContainerSVG = explorerView.querySelector("#sports-graph .svg-container");
 	mountComponent(sportsContainerSVG, SportsBarGraph);
 
 	//Render Age Bar Graph
-	const ageContainerSVG = explorerView.querySelector("#age-graph #svg-container ");
+	const ageContainerSVG = explorerView.querySelector("#age-graph .svg-container ");
 	mountComponent(ageContainerSVG, AgeBarGraph);
 
 	// Render Sex pie Graph
-	const sexContainerSVG = explorerView.querySelector("#sex-graph #svg-container ");
+	const sexContainerSVG = explorerView.querySelector("#sex-graph .svg-container ");
 	mountComponent(sexContainerSVG, SexPieGraph);
 
 	// Render Years pie Graph
-	const yearsContainerSVG = explorerView.querySelector("#years-graph #svg-container ");
+	const yearsContainerSVG = explorerView.querySelector("#years-graph .svg-container ");
 	mountComponent(yearsContainerSVG, YearsGraph);
 	//===================================================//
 	//                 Event Handlers
@@ -104,8 +104,6 @@ export async function ExplorerView() {
 		async (e) => {
 			const selectedYear = e.target.closest("select").value;
 			const selectedCountry = globalStore.get("selectedCountry");
-
-			console.log();
 
 			if (!cache.keys().includes(selectedYear)) {
 				const [medalsBySport, medalsByAge, medalsBySex, medalsByYear] = await Promise.all([

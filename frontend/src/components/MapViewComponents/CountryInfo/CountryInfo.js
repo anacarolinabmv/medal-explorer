@@ -20,7 +20,7 @@ export function CountryInfo() {
 		<div class="medal-count ">
 			<div class="flex flex-col">
 				<p class="p-sm">Total medals</p>
-				<h2>${total === 0 ? 0 : total || "-"}</h2>
+				<h1>${total === 0 ? 0 : total || "-"}</h1>
 			</div>
 
 			${[

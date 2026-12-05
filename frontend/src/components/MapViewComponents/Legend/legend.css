@@ -1,10 +1,10 @@
-#legend {
+#legend-container {
+	width: 100%;
 	display: flex;
+	gap: 1.2em;
 
 	border-radius: 4px;
 	font-size: 12px;
-
-	gap: 1em;
 }
 
 .color {
@@ -19,38 +19,27 @@
 	gap: 0.4em;
 	color: var(--dark-grey);
 
-	&:nth-child(1) {
-		.color {
-			background-color: #eee;
-		}
+	&:nth-child(1) .color {
+		background-color: var(--light-grey-1);
 	}
 
-	&:nth-child(2) {
-		.color {
-			background-color: #d8f3dc;
-		}
-	}
-	&:nth-child(3) {
-		.color {
-			background-color: #57cba7;
-		}
+	&:nth-child(2) .color {
+		background-color: var(--light-green);
 	}
 
-	&:nth-child(4) {
-		.color {
-			background-color: #379b86;
-		}
+	&:nth-child(3) .color {
+		background-color: var(--green-1);
 	}
 
-	&:nth-child(5) {
-		.color {
-			background-color: #1c7169;
-		}
+	&:nth-child(4) .color {
+		background-color: var(--green-2);
 	}
 
-	&:nth-child(6) {
-		.color {
-			background-color: #00474b;
-		}
+	&:nth-child(5) .color {
+		background-color: var(--green-3);
+	}
+
+	&:nth-child(6) .color {
+		background-color: var(--dark-green);
 	}
 }

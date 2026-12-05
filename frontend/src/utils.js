@@ -9,5 +9,6 @@ export async function loadView(view) {
 
 export function mountComponent(container, component) {
 	if (!container || !component) return;
+
 	Promise.resolve(component()).then((comp) => container.replaceChildren(comp));
 }

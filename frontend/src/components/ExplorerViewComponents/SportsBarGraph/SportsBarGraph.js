@@ -61,7 +61,8 @@ export function SportsBarGraph() {
 		.scaleBand()
 		.range([0, HEIGHT])
 		.domain(sportsData.map((d) => d.sport))
-		.padding(0.2);
+		.padding(0.2)
+		.paddingOuter(0);
 
 	const barHeight = Math.min(y.bandwidth(), MAX_BAR_HEIGHT);
 

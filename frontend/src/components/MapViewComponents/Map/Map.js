@@ -2,17 +2,28 @@ import * as d3 from "d3";
 import { globalStore } from "../../../store";
 import { mapStore } from "../../../views/map/mapStore";
 import "./map.css";
+import "../../../style.css";
+
+const STYLES = getComputedStyle(document.documentElement);
+
+const COLORS = {
+	"light-green": STYLES.getPropertyValue("--light-green"),
+	"green-1": STYLES.getPropertyValue("--green-1"),
+	"green-2": STYLES.getPropertyValue("--green-2"),
+	"green-3": STYLES.getPropertyValue("--green-3"),
+	"dark-green": STYLES.getPropertyValue("--dark-green"),
+};
 
 function colorScale() {
 	return d3
 		.scaleThreshold()
-		.domain([1, 6, 21, 51, 100])
-		.range(["#d8e6e6", "#D8F3DC", "#57cba7", "#379b86", "#1c7169", "#00474b"]);
+		.domain([6, 21, 51, 100])
+		.range([COLORS["light-green"], COLORS["green-1"], COLORS["green-2"], COLORS["green-3"], COLORS["dark-green"]]);
 }
 
 let resizeObserver;
 
-export async function renderMap() {
+export async function Map() {
 	resizeObserver?.disconnect();
 
 	if (!("world" in mapStore.getState())) {
@@ -23,10 +34,11 @@ export async function renderMap() {
 	const projection = d3.geoNaturalEarth1();
 	const path = d3.geoPath().projection(projection);
 
-	const mapContainer = document.createElement("div");
-	mapContainer.setAttribute("id", "map");
+	const mapView = globalStore.get("views")?.map;
 
-	const svg = d3.select(mapContainer).append("svg").attr("id", "svg-map");
+	const mapContainer = mapView.querySelector("#map-container");
+
+	const svg = d3.create("svg").attr("id", "svg-map");
 	const group = svg.append("g");
 
 	const countries = group
@@ -51,16 +63,16 @@ export async function renderMap() {
 					}, 0),
 			);
 		});
-
 	// Event handlers
+
+	const tooltip = mapView.querySelector("#tooltip");
+
 	countries
 		.on("mouseenter", (e, d) => {
-			const tooltip = document.querySelector("#tooltip");
 			tooltip.classList.remove("hidden");
 			tooltip.innerHTML = d.properties.name;
 		})
 		.on("mousemove", (e) => {
-			const tooltip = document.querySelector("#tooltip");
 			const posX = e.x;
 			const posY = e.y;
 
@@ -68,7 +80,6 @@ export async function renderMap() {
 			tooltip.style.top = posY + "px";
 		})
 		.on("mouseleave", (e) => {
-			const tooltip = document.querySelector("#tooltip");
 			tooltip.innerHTML = "";
 			tooltip.classList.add("hidden");
 		})
@@ -94,5 +105,5 @@ export async function renderMap() {
 	resizeObserver = new ResizeObserver(resize);
 	resizeObserver.observe(mapContainer);
 
-	return mapContainer;
+	return svg.node();
 }

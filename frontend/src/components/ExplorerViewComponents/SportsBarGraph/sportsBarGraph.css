@@ -1,5 +1,41 @@
+#sports-graph {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.4em;
+
+	border-radius: 8px;
+	box-shadow: var(--box-shadow-xs);
+	padding: 1em;
+
+	position: relative;
+}
+
+#sports-graph div {
+	height: 100%;
+	width: 100%;
+	background-color: inherit;
+}
+
 text {
 	white-space: normal;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
+}
+
+.info {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.2em;
+	font-size: 13px;
+	color: #aaa;
+	bottom: 0.3em;
+	right: 2em;
+
+	img {
+		height: 16px;
+		width: 16px;
+	}
 }

@@ -9,7 +9,7 @@ import { PredictView } from "./views/predict/PredictView.js";
 import { Loader } from "./components/Loader/Loader.js";
 import { Navbar } from "./components/Navbar/Navbar.js";
 
-const views = {
+const VIEWS = {
 	explorer: ExplorerView,
 	predict: PredictView,
 	map: MapView,
@@ -24,7 +24,7 @@ export async function App() {
 	mountComponent(navbar, Navbar);
 
 	// Mount active view
-	mountComponent(viewContainer, views[globalStore.get("activeView")]);
+	mountComponent(viewContainer, VIEWS[globalStore.get("activeView")]);
 
 	//=====================================//
 	//            EVENT HANDLERS
@@ -51,6 +51,6 @@ export async function App() {
 	navbar.addEventListener("view:change", async () => {
 		mountComponent(viewContainer, Loader);
 
-		mountComponent(viewContainer, views[globalStore.get("activeView")]);
+		mountComponent(viewContainer, VIEWS[globalStore.get("activeView")]);
 	});
 }

@@ -14,9 +14,7 @@ export function Legend() {
 	const template = document.createElement("template");
 
 	template.innerHTML = `
-		<div id="legend">
-			${labels.map((label) => LabelBox(label)).join("")}
-    	</div>
+		${labels.map((label) => LabelBox(label)).join("")}
 	`;
 	return template.content;
 }

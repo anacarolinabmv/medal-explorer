@@ -10,7 +10,7 @@ import { Dropdown } from "../../components/MapViewComponents/Dropdown/Dropdown";
 import { Legend } from "../../components/MapViewComponents/Legend/Legend";
 import { CountryList } from "../../components/MapViewComponents/CountriesList/CountriesList";
 import { CountryInfo } from "../../components/MapViewComponents/CountryInfo/CountryInfo";
-import { renderMap } from "../../components/MapViewComponents/Map/Map";
+import { Map } from "../../components/MapViewComponents/Map/Map";
 
 let mapChangeController = null;
 
@@ -25,15 +25,16 @@ export async function MapView() {
 	const mapView = globalStore.get("views")?.map;
 
 	// Render the dropdown
-	const dropdownContainer = mapView.querySelector("#dropdown");
+	const dropdownContainer = mapView.querySelector("#dropdown-container");
 	mountComponent(dropdownContainer, Dropdown);
 
 	//Render map
 	const mapContainer = mapView.querySelector("#map-container");
-	mountComponent(mapContainer, renderMap);
+	mountComponent(mapContainer, Map);
 
 	// Render legend
 	const legendContainer = mapView.querySelector("#legend-container");
+
 	mountComponent(legendContainer, Legend);
 
 	// Render medals list
@@ -61,7 +62,7 @@ export async function MapView() {
 			mapStore.setState({ filters: filters });
 			mapStore.setState({ groupedData: await filterDB(filters) });
 
-			mountComponent(mapContainer, renderMap);
+			mountComponent(mapContainer, Map);
 			mountComponent(countryInfoContainer, CountryInfo);
 			mountComponent(countryListContainer, CountryList);
 		},

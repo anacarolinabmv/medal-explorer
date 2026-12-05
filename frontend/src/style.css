@@ -2,59 +2,87 @@
 
 @import "tailwindcss";
 
+/*===============================================*/
+/*                  VARIABLES                    */
+/*===============================================*/
 :root {
 	--main-bg-color: #f2f2f2;
 
+	--light-green: #d8f3dc;
+	--green-1: #57cba7;
+	--green-2: #379b86;
+	--green-3: #1c7169;
 	--dark-green: #00474b;
+
 	--white: #fff;
-	--dark-grey: #333;
-	--light-grey: #ddd;
+	--light-grey-1: #eee;
+	--light-grey-2: #ddd;
 	--grey: #ccc;
+	--dark-grey: #333;
 
 	--box-shadow-lg: 0.3em 0.3em 1em rgb(51, 51, 51, 0.2);
 	--box-shadow-sm: 0.3em 0.3em 1em rgb(51, 51, 51, 0.1);
 	--box-shadow-xs: 0em 0em 1em rgb(51, 51, 51, 0.1);
 
 	--padding-sm: 15px;
+
+	--media-queries-lg: 1200px;
 }
 
-/* TYPOGRAPHY */
+/*===============================================*/
+/*                 TYPOGRAPHY                    */
+/*===============================================*/
+h1,
+h2,
+h3,
+h4 {
+	font-family: "Courier New", Courier, monospace;
+	font-weight: 700;
+	color: var(--dark-green);
+}
+
 h1 {
 	font-size: 2.5em;
-	font-family: "Courier New", Courier, monospace;
-	color: var(--dark-green);
-	font-weight: 700;
+
+	@media screen and (max-width: 1200px) {
+		font-size: 2.3em;
+	}
+
+	@media screen and (max-width: 1000px) {
+		font-size: 2em;
+	}
 }
 
 h2 {
 	font-size: 2em;
-	font-family: "Courier New", Courier, monospace;
-	color: var(--dark-green);
-	font-weight: 700;
+
+	@media screen and (max-width: 1200px) {
+		font-size: 1.8em;
+	}
 }
 
 h3 {
 	font-size: 1.26em;
-	font-family: "Courier New", Courier, monospace;
-	color: var(--dark-green);
-	font-weight: 700;
+
+	@media screen and (max-width: 1200px) {
+		font-size: 1.025em;
+	}
 }
 
 h4 {
 	font-size: 1.125em;
-	font-family: "Courier New", Courier, monospace;
-	color: var(--dark-green);
-	font-weight: 700;
 	line-height: 1;
 }
+/*===============================================*/
 
 p {
 	color: var(--grey);
+	font-family: sans-serif;
 }
 
 html {
 	font-size: 16px;
-	color: #333;
+	color: var(--dark-grey);
 	font-family: sans-serif;
 }
 
@@ -92,6 +120,14 @@ body {
 	box-shadow: var(--box-shadow-lg);
 
 	overflow: hidden;
+
+	@media screen and (max-width: 1300px) {
+		width: 90%;
+	}
+
+	@media screen and (max-width: 1100px) {
+		width: 95%;
+	}
 }
 
 #view-container {
