@@ -26,7 +26,7 @@ async function init() {
 	globalStore.setState({
 		olympicData: olympicData,
 		countryData: countryData,
-		activeView: "explorer",
+		activeView: "map",
 		selectedCountry: "United States",
 		views: { map: mapView, explorer: explorerView, predict: predictView },
 	});
