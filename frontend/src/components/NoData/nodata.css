@@ -7,14 +7,14 @@
 	align-items: center;
 }
 
-p {
+#error p {
 	display: flex;
 	align-items: center;
 	gap: 0.6em;
 	color: #bbb;
 }
 
-img {
+#error img {
 	height: 1.6em;
 	width: 1.6em;
 }

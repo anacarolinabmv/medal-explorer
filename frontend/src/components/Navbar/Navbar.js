@@ -5,6 +5,7 @@ export function Navbar() {
 	const template = document.createElement("template");
 
 	template.innerHTML = `	
+		<img src="../svg/olympic-rings.svg" alt="" id='olympic-rings-svg'/>
         <button class="btn" data-view="map"><a>World Map</a></button>
         <button class="btn" data-view="explorer"><a>Country Explorer</a></button>
         <button class="btn" data-view="predict"><a>Predict Medals</a></button>

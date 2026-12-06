@@ -12,12 +12,11 @@ export function CountryInfo() {
 	const template = document.createElement("template");
 
 	template.innerHTML = `
-		<div class="country-flag">
-			<img src="${countryData?.flag}" />
-			<h2>${countryName}</h2>
-		</div>
-
-		<div class="medal-count ">
+			<div>
+				<img src="${countryData?.flag}" />
+				<h2>${countryName}</h2>
+			</div>
+			<div>
 			<div class="flex flex-col">
 				<p class="p-sm">Total medals</p>
 				<h1>${total === 0 ? 0 : total || "-"}</h1>
@@ -40,7 +39,8 @@ export function CountryInfo() {
 					</div>`,
 				)
 				.join("")}
-	`;
+	</div>
+				`;
 
 	return template.content;
 }

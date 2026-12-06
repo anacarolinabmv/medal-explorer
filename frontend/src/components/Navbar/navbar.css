@@ -9,8 +9,11 @@
 	background-color: var(--white);
 	box-shadow: var(--box-shadow-sm);
 	z-index: 2;
+	position: relative;
 
-	/* Need to adjust the navbar under 800px */
+	@media screen and (max-width: 900px) {
+		gap: 3em;
+	}
 }
 
 .btn {
@@ -37,5 +40,17 @@
 		&:hover {
 			cursor: pointer;
 		}
+	}
+}
+
+#olympic-rings-svg {
+	height: auto;
+	width: 4em;
+
+	position: absolute;
+	left: 1em;
+
+	@media screen and (max-width: 860px) {
+		display: none;
 	}
 }

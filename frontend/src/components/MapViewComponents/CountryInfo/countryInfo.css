@@ -1,27 +1,46 @@
-.country-flag {
+.country-info-container {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+
+	box-shadow: var(--box-shadow-sm);
+	border-radius: 8px;
+	padding: 1em;
+}
+
+.country-info-container > div:nth-child(1) {
 	display: flex;
 	align-items: center;
 	gap: 1em;
 	height: 3em;
 	width: 100%;
+}
 
-	img {
-		height: 3em;
-		width: 4em;
-		border-radius: 6px;
-		overflow: hidden;
-		object-fit: cover;
-		flex-shrink: 0;
-		box-shadow: var(--box-shadow-sm);
+.country-info-container > div:nth-child(1) img {
+	height: 3em;
+	width: 4em;
+	border-radius: 6px;
+	overflow: hidden;
+	object-fit: cover;
+	flex-shrink: 0;
+	box-shadow: var(--box-shadow-sm);
+
+	@media screen and (max-width: 1000px) {
+		width: 3em;
+		height: 2em;
 	}
 }
 
-.country-info-container h2 {
+.country-info-container > div:nth-child(1) h2 {
 	line-height: 1em;
 	align-self: center;
+
+	@media screen and (max-width: 1000px) {
+		font-size: 1.4em;
+	}
 }
 
-.medal-count {
+.country-info-container > div:nth-child(2) {
 	display: flex;
 	justify-content: space-between;
 	gap: 0.4em;
@@ -32,18 +51,19 @@
 		text-align: left;
 	}
 
-	@media screen and (max-width: 1200px) {
+	@media screen and (max-width: 1000px) {
 		width: 95%;
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		grid-template-rows: (1fr, 1fr);
+		row-gap: 0.6em;
 
 		& div:first-child {
 			display: flex;
 			flex-direction: row;
 			justify-content: center;
 			align-items: center;
-			gap: 1em;
+			gap: 0.6em;
 			grid-column: 1/-1;
 		}
 	}
