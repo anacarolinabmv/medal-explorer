@@ -21,7 +21,7 @@
 	align-items: center;
 	grid-template-columns: max-content 4fr 1fr 1fr 1fr;
 	column-gap: 0.4em;
-	height: 2em;
+	height: 2.4em;
 	color: var(--dark-grey);
 	border-bottom: 1px solid #eee;
 

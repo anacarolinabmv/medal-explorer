@@ -8,14 +8,9 @@
 	position: relative;
 }
 
-#header-container {
-	width: 100%;
-	height: 4em;
-}
-
 #sports-graph {
 	width: 100%;
-	height: 13em;
+	height: 16em;
 }
 
 #graphs {
