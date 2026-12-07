@@ -2,11 +2,11 @@ import "./predictView.css";
 import { globalStore } from "../../store";
 import { mountComponent } from "../../utils";
 import { Header } from "../../components/PredictViewComponents/Header/Header";
-
 import { predictMedals } from "./predictMedals";
 
 const resp = await fetch("../data/country_noc_mapping.json");
 const country_noc_mapping = await resp.json();
+
 const data = await fetch("/data/dashboard_model.json").then((r) => r.json());
 
 let predictChangeController = null;
@@ -16,14 +16,6 @@ export function predictView() {
 	predictChangeController = new AbortController();
 
 	const predictView = globalStore.get("views")?.predict;
-
-	const gdpPerCapita = predictView.querySelector("#input-gdp");
-	const populationMillions = predictView.querySelector("#input-population");
-	const seasonInput = predictView.querySelector("input[type='radio']:checked");
-	const delegationSize = predictView.querySelector("#range-delegation-size");
-	const avgAgeInput = predictView.querySelector("#range-avg-age");
-	const genderDistributionInput = predictView.querySelector("#range-gender-distribution");
-	const selectedCountry = globalStore.get("selectedCountry");
 
 	const headerContainer = predictView.querySelector(".header");
 	mountComponent(headerContainer, Header);
@@ -73,13 +65,17 @@ export function predictView() {
 	btnPredict.addEventListener(
 		"click",
 		(e) => {
+			const selectedCountry = globalStore.get("selectedCountry");
 			const gdpPerCapita = predictView.querySelector("#input-gdp");
 			const populationMillions = predictView.querySelector("#input-population");
 			const seasonInput = predictView.querySelector("input[type='radio']:checked");
 			const delegationSize = predictView.querySelector("#range-delegation-size");
 			const avgAgeInput = predictView.querySelector("#range-avg-age");
 			const genderDistributionInput = predictView.querySelector("#range-gender-distribution");
-			const selectedCountry = globalStore.get("selectedCountry");
+
+			const countryBaseline = data.defaults[seasonInput.value][country_noc_mapping[selectedCountry]];
+
+			const sportShares = countryBaseline.sportShares;
 
 			const params = {
 				noc: country_noc_mapping[selectedCountry],
@@ -93,7 +89,45 @@ export function predictView() {
 
 			const modelResult = predictMedals(params, data);
 
-			console.log(modelResult);
+			const prediction = modelResult.prediction;
+			const lowerRangePrediction = modelResult.range[0];
+			const upperRangePrediction = modelResult.range[1];
+
+			const rangePredictionBySports = Object.entries(sportShares)
+				.map(([k, v]) => [k, [v * lowerRangePrediction, v * prediction, v * upperRangePrediction]])
+				.sort((a, b) => b[1][1] - a[1][1])
+				.slice(0, 5);
+
+			console.log(rangePredictionBySports);
+			const html = rangePredictionBySports
+				.map((a) => {
+					const sport = a[0];
+					const [lower, pred, upper] = a[1];
+					return `
+					<div class="row">
+						<p>${sport}</p>
+						<div class="interval">
+							<div class="scenario" style="--start: ${lower * 4}%; --end: ${upper * 4}%; --point: ${pred * 4}%">
+							<div class="point"></div>
+							<div class="mid">${Math.round(pred)}</div>
+
+							
+						</div>
+					
+						</div>
+					</div>
+					`;
+				})
+				.join("");
+
+			const sportContainer = predictView.querySelector(".predictions-sport");
+
+			sportContainer.innerHTML = html;
+
+			const h1 = predictView.querySelector(".predictions h1");
+			h1.textContent = `${Math.round(prediction, 2)} medals`;
+			const intervalP = predictView.querySelector(".predictions p");
+			intervalP.textContent = `Interval: [${modelResult.range[0]}, ${modelResult.range[1]}]`;
 		},
 		{ signal: predictChangeController.signal },
 	);
