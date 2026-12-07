@@ -3,29 +3,33 @@ import { globalStore } from "../../store";
 import { mountComponent } from "../../utils";
 import { Header } from "../../components/PredictViewComponents/Header/Header";
 
+import { predictMedals } from "./predictMedals";
+
+const resp = await fetch("../data/country_noc_mapping.json");
+const country_noc_mapping = await resp.json();
+const data = await fetch("/data/dashboard_model.json").then((r) => r.json());
+
 let predictChangeController = null;
 
-export function PredictView() {
+export function predictView() {
 	predictChangeController?.abort();
 	predictChangeController = new AbortController();
 
 	const predictView = globalStore.get("views")?.predict;
 
-	const gdpInput = predictView.querySelector("#input-gdp");
-	const populationInput = predictView.querySelector("#input-population");
-	const hostStatusInput = predictView.querySelectorAll("input[type='radio']");
-
-	const delegationSizeInput = predictView.querySelector("#range-delegation-size");
+	const gdpPerCapita = predictView.querySelector("#input-gdp");
+	const populationMillions = predictView.querySelector("#input-population");
+	const seasonInput = predictView.querySelector("input[type='radio']:checked");
+	const delegationSize = predictView.querySelector("#range-delegation-size");
 	const avgAgeInput = predictView.querySelector("#range-avg-age");
-	const returningAthletesInput = predictView.querySelector("#range-returning-athletes");
 	const genderDistributionInput = predictView.querySelector("#range-gender-distribution");
+	const selectedCountry = globalStore.get("selectedCountry");
 
 	const headerContainer = predictView.querySelector(".header");
 	mountComponent(headerContainer, Header);
 
 	//Add event listeners
 	const ranges = predictView.querySelectorAll("input[type='range']");
-
 	ranges.forEach((range) => {
 		const parent = range.closest("div");
 		const tooltip = parent.querySelector(".tooltip");
@@ -64,6 +68,35 @@ export function PredictView() {
 			{ signal: predictChangeController.signal },
 		);
 	});
+
+	const btnPredict = predictView.querySelector(".predict");
+	btnPredict.addEventListener(
+		"click",
+		(e) => {
+			const gdpPerCapita = predictView.querySelector("#input-gdp");
+			const populationMillions = predictView.querySelector("#input-population");
+			const seasonInput = predictView.querySelector("input[type='radio']:checked");
+			const delegationSize = predictView.querySelector("#range-delegation-size");
+			const avgAgeInput = predictView.querySelector("#range-avg-age");
+			const genderDistributionInput = predictView.querySelector("#range-gender-distribution");
+			const selectedCountry = globalStore.get("selectedCountry");
+
+			const params = {
+				noc: country_noc_mapping[selectedCountry],
+				season: seasonInput.value,
+				gdpPerCapita: gdpPerCapita.value,
+				populationMillions: populationMillions.value,
+				delegationSize: delegationSize.value,
+				averageAge: avgAgeInput.value,
+				femalePercent: genderDistributionInput.value,
+			};
+
+			const modelResult = predictMedals(params, data);
+
+			console.log(modelResult);
+		},
+		{ signal: predictChangeController.signal },
+	);
 
 	return predictView;
 }

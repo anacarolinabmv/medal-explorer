@@ -36,7 +36,7 @@ class ExplorerCache {
 
 let explorerChangeController = null;
 
-export async function ExplorerView() {
+export async function explorerView() {
 	explorerChangeController?.abort();
 	explorerChangeController = new AbortController();
 

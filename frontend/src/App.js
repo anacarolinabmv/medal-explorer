@@ -2,16 +2,16 @@ import { globalStore } from "./store";
 
 import { mountComponent } from "./utils.js";
 
-import { ExplorerView } from "./views/explorer/ExplorerView.js";
+import { explorerView } from "./views/explorer/ExplorerView.js";
 import { MapView } from "./views/map/MapView.js";
-import { PredictView } from "./views/predict/PredictView.js";
+import { predictView } from "./views/predict/PredictView.js";
 
 import { Loader } from "./components/Loader/Loader.js";
 import { Navbar } from "./components/Navbar/Navbar.js";
 
 const VIEWS = {
-	explorer: ExplorerView,
-	predict: PredictView,
+	explorer: explorerView,
+	predict: predictView,
 	map: MapView,
 };
 

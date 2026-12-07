@@ -11,7 +11,6 @@ const LINE_COLOR_WINTER = "#00474b";
 export function YearsGraph() {
 	const padding = 72;
 	const data = explorerStore.get("medalsByYear");
-	console.log(data);
 	if (data.length === 0) return NoData();
 
 	const appContainer = document.querySelector("#app-container");
@@ -125,7 +124,6 @@ export function YearsGraph() {
 
 	function resize() {
 		const width = (appContainer.getBoundingClientRect().width - padding) / 3 - 32;
-		console.log(width);
 
 		const x = d3.scaleBand().range([0, width]).domain(years);
 

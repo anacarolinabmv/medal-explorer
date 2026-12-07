@@ -63,8 +63,8 @@ export async function Map() {
 					}, 0),
 			);
 		});
-	// Event handlers
 
+	// Event handlers
 	const tooltip = mapView.querySelector("#tooltip");
 
 	countries
@@ -85,6 +85,8 @@ export async function Map() {
 		})
 		.on("click", (e, d) => {
 			const countryName = d.properties.name;
+			console.log(d);
+
 			globalStore.setState({ selectedCountry: countryName });
 
 			e.currentTarget.dispatchEvent(new CustomEvent("map:click", { detail: countryName, bubbles: true }));

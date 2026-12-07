@@ -46,12 +46,12 @@ aside.r {
 
 .country-info-container {
 	width: 100%;
-	height: 100%;
+	height: 11.25em;
 }
 
 .medal-info-container {
 	width: 100%;
-	height: 30em;
+	/* height: 100%; */
 	border-radius: 8px;
 
 	display: flex;

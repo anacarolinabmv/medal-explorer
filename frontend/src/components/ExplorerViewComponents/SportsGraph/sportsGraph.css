@@ -2,7 +2,7 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	/* gap: 0.4em; */
+	gap: 0.4em;
 
 	border-radius: 8px;
 	box-shadow: var(--box-shadow-xs);
@@ -25,23 +25,6 @@ text {
 	white-space: normal;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
-}
-
-.info {
-	position: absolute;
-	display: flex;
-	align-items: center;
-	justify-content: flex-end;
-	gap: 0.2em;
-	font-size: 13px;
-	color: #aaa;
-	bottom: 0.3em;
-	right: 2em;
-
-	img {
-		height: 16px;
-		width: 16px;
-	}
 }
 
 svg {

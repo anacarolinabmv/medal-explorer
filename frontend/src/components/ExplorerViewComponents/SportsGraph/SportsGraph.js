@@ -7,7 +7,7 @@ import { explorerStore } from "../../../views/explorer/explorerStore";
 const LABEL_MAX_WIDTH = 100;
 const MAX_BAR_HEIGHT = 30;
 
-const HEIGHT = 200;
+const HEIGHT = 160;
 
 const MEDAL_COLORS = {
 	gold: "#fcc419",
@@ -58,7 +58,7 @@ export function SportsGraph() {
 
 	// Y scale
 
-	const barHeight = 30;
+	const barHeight = 23;
 	const bandwidth = barHeight + 12.5;
 	// const graphHeight = barHeight*
 	const gap = 10;
@@ -101,7 +101,7 @@ export function SportsGraph() {
 			(seg) => seg.data.sport,
 		)
 		.join("text")
-		.attr("dy", "20px")
+		.attr("transform", "translate(0, 17)")
 		.attr("text-anchor", "middle")
 		.attr("fill", "#333")
 		.attr("font-size", "12px")
